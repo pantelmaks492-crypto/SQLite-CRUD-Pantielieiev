@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Редагування книги' if item_id else 'Додавання книги' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Редагування книги' if item_id else 'Додавання книги' }}</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post">
+  <label>Назва<input name="title" value="{{ book.title }}" required></label>
+  <label>Автор<input name="author" value="{{ book.author }}" required></label>
+  <label>Жанр<input name="genre" value="{{ book.genre }}" required></label>
+  <label>Рік видання<input name="year" type="number" min="1" max="9999" value="{{ book.year }}" required></label>
+  <label>Статус читання
+    <select name="status" required>
+      {% for status in statuses %}
+      <option{% if book.status == status %} selected{% endif %}>{{ status }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Зберегти</button>
+  <a href="{{ url_for('index') }}">Скасувати</a>
+</form>
+{% endblock %}

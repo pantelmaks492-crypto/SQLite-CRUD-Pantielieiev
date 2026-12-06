@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Каталог книг{% endblock %}</title>
+  <style>
+    body { max-width: 960px; margin: 48px auto; padding: 0 20px; font: 16px system-ui; color: #172c28; background: #f5f8f6; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); }
+    .table { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th, td { padding: 12px; border-bottom: 1px solid #dce5e0; text-align: left; }
+    a { color: #14583d; }
+    .button, button { display: inline-block; padding: 8px 12px; background: #195e45; color: white; border: 0; border-radius: 5px; text-decoration: none; font: inherit; cursor: pointer; }
+    button.danger { background: #802b29; }
+    .actions { white-space: nowrap; }
+    .actions form { display: inline; }
+    label { display: block; margin: 12px 0; }
+    input, select { display: block; box-sizing: border-box; width: min(100%, 420px); padding: 8px; font: inherit; }
+    .error { color: #802b29; }
+  </style>
+</head>
+<body><main>{% block content %}{% endblock %}</main></body>
+</html>
